@@ -1,0 +1,149 @@
+:root{
+  --panel-bg: #ffffffcc;
+  --accent: #1f77b4;
+  --muted: #666;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+    height:100%;
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial
+}
+
+#left-panel{
+    position:fixed; 
+    left:12px; 
+    top:12px; 
+    z-index:40;
+    width:220px; background:var(--panel-bg); 
+    border-radius:8px;
+    padding:10px;
+    box-shadow:var(--shadow); 
+    backdrop-filter: blur(4px);
+}
+
+#toolbar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap
+}
+
+#toolbar select, #toolbar input[type="color"], #toolbar input[type="range"], #toolbar button{
+    height:30px; 
+    border-radius:6px; 
+    border:1px solid #ddd; 
+    padding:4px 8px; 
+    background:white;
+}
+
+#toolbar label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+#toolbar input[type="color"]{
+    width: 35px;
+    height: 28px;
+    padding: 0;
+    cursor: pointer;
+}
+#session{
+    margin-top:10px
+}
+
+#room-info{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:6px
+}
+
+#user-box{
+    border-top:1px solid #eee;
+    padding-top:8px
+}
+
+.box-title{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:6px
+}
+
+#users{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    max-height:180px;
+    overflow:auto
+}
+
+.user-entry{
+    display:flex;
+    align-items:center;
+    gap:8px;font-size:13px
+}
+
+.color-dot{
+    width:15px;
+    height:15px;
+    border-radius:50%
+}
+
+.user-name{
+    font-size:13px;
+    color:#111
+}
+
+canvas{
+    display:block; 
+    position:fixed; 
+    left:0; 
+    top:0; 
+    width:100vw; 
+    height:100vh; 
+    cursor:crosshair
+}
+
+#cursors{
+    position: fixed;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+}
+
+.cursor{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+.cursor.hidden {
+    opacity: 0;
+}
+
+.cursor-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.cursor-label {
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
